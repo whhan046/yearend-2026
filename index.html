@@ -126,7 +126,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .card>p{margin:0 0 16px;color:var(--soft)}
 .fortune{background:var(--field);color:var(--snow);border:0;display:flex;flex-direction:column}
 .fortune>p{color:var(--snow);opacity:.85}
-.slip{flex:1;background:var(--paper);color:var(--ink);border-radius:10px;padding:22px 20px;margin-bottom:16px;min-height:200px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.slip{flex:1;background:var(--paper);color:var(--ink);border-radius:10px;padding:22px 20px;margin-bottom:16px;min-height:200px;display:flex;align-items:center;gap:18px;position:relative}
+.slip .pic{width:110px;height:110px;flex:none}
+.slip .pic[hidden]{display:none}
+.slip .txt{flex:1}
 .slip .no{font-size:13px;color:var(--soft)}
 .slip .f{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:clamp(21px,2.4vw,26px);line-height:1.35;margin:8px 0 12px}
 .slip .lk{font-size:14px;color:var(--soft)}
@@ -162,7 +165,7 @@ input.t{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px so
 footer{color:var(--snow);text-align:left;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap}.badge{flex:1 1 260px}.cta{flex:1 1 220px;justify-content:flex-end}}
-@media(max-width:600px){.stamp{position:relative;right:auto;bottom:auto;width:96px;height:96px;margin:14px 6px 0 auto}.stamp span{font-size:16px}.stamp small{font-size:10px}.facts{grid-template-columns:minmax(0,1fr);gap:2px}.facts dd{margin-bottom:8px}.stage{aspect-ratio:auto;height:min(66svh,470px)}.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.grid2{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stamp{position:relative;right:auto;bottom:auto;width:96px;height:96px;margin:14px 6px 0 auto}.stamp span{font-size:16px}.stamp small{font-size:10px}.facts{grid-template-columns:minmax(0,1fr);gap:2px}.facts dd{margin-bottom:8px}.stage{aspect-ratio:auto;height:min(66svh,470px)}.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.grid2{grid-template-columns:minmax(0,1fr)}.slip{flex-direction:column;align-items:flex-start;gap:10px}.row{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(hover:hover) and (pointer:fine){.ctrl{display:none}}
 @media(prefers-reduced-motion:reduce){.stamp{animation:none;opacity:.92}.slip.shake{animation:none}}
 </style>
@@ -190,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="badge">
           <div class="lab">송년회까지</div>
           <div><div class="dd" id="dday">D-1</div><div class="left" id="left">계산 중</div></div>
-          <ol class="plan" aria-label="진행 순서"><li><b>19:00</b><span>개회 및 교수님 환영사</span></li><li><b>이어서</b><span>건배사 이어달리기</span></li><li><b>이어서</b><span>무작위 선물 교환</span></li><li><b>2차</b><span>신명나는 2차</span></li></ol>
+          <ol class="plan" aria-label="진행 순서"><li><b>19:00</b><span>개회 및 교수님 환영사</span></li><li><b>19:10</b><span>건배사 이어달리기</span></li><li><b>20:00</b><span>무작위 선물 교환</span></li><li><b>21:00</b><span>신명나는 2차</span></li></ol>
           <div class="lab">PARTICIPANT · 2026 Year-End</div>
         </div>
         <div class="cta">
@@ -241,8 +244,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap grid2">
     <div class="card fortune" id="fortune">
       <h2>2027 연구 운세</h2>
-      <p>새해 연구운을 미리 뽑아 보세요. 송년회 자리에서 서로 확인하기.</p>
-      <div class="slip" id="slip"><div class="no">아직 뽑지 않았어요</div><div class="f">버튼을 누르면 2027년의 연구운이 나옵니다</div><div class="lk">행운의 아이템은 뽑은 뒤에 공개</div></div>
+      <p>새해 연구운을 미리 뽑아 보세요.<br>송년회 자리에서 서로 확인하기.</p>
+      <div class="slip" id="slip"><canvas class="pic" id="fpic" width="220" height="220" aria-hidden="true" hidden></canvas><div class="txt" id="ftxt"><div class="no">아직 뽑지 않았어요</div><div class="f">버튼을 누르면 2027년의 연구운이 나옵니다</div><div class="lk">행운의 아이템은 뽑은 뒤에 공개</div></div></div>
       <button class="btn" id="draw">운세 뽑기</button>
     </div>
     <div class="card" id="rsvp">
@@ -462,11 +465,51 @@ loadBoard();setInterval(()=>{if(!document.hidden)loadBoard()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadBoard()});
 
 /* fortune */
-const FORT=['첫 투고에서 마이너 리비전을 받습니다','리뷰어 2가 당신을 마침내 이해해 줍니다','설문 응답률이 기대 이상으로 나옵니다','가설이 전부 p < .05로 지지됩니다','조절효과 그래프가 교과서처럼 깔끔하게 나옵니다','IRB 승인이 한 번에 납니다','랩 미팅에서 교수님이 "좋네"라고 하십니다','마감 전날 밤샘 없이 제출합니다','따뜻한 곳에서 열리는 학회로 출장을 갑니다','처음 보는 연구자에게서 인용 알림이 옵니다','리젝된 논문이 더 좋은 저널에 실립니다','랩 미팅 발표가 10분 만에 끝납니다','공동 저자들이 모두 제때 답장을 줍니다','졸업 심사 날짜가 단번에 잡힙니다','동일방법편의 걱정 없는 데이터가 손에 들어옵니다','인터뷰하고 싶던 기업에서 먼저 연락이 옵니다'];
-const LUCK=['따뜻한 아메리카노','여분의 보조배터리','손글씨 연구 노트','창가 자리','초록색 형광펜','두 번 저장한 백업 파일','연구실 공용 담요','새로 산 리걸패드'];
+const FORT=['첫 투고에서 마이너 리비전을 받습니다','리뷰어 2가 당신을 마침내 이해해 줍니다','설문 응답률이 기대 이상으로 나옵니다','가설이 전부 p < .05로 지지됩니다','조절효과 그래프가 교과서처럼 깔끔하게 나옵니다','논문 주제와 가설 아이디어가 폭발합니다','랩 미팅에서 교수님이 "좋네"라고 하십니다','마감 전날 밤샘 없이 제출합니다','따뜻한 곳에서 열리는 학회로 출장을 갑니다','처음 보는 연구자에게서 인용 알림이 옵니다','리젝된 논문이 더 좋은 저널에 실립니다','학회 발표에서 받은 질문이 다음 논문의 씨앗이 됩니다','공동 저자들이 모두 제때 답장을 줍니다','졸업 심사 날짜가 단번에 잡힙니다','동일방법편의 걱정 없는 데이터가 손에 들어옵니다','인터뷰하고 싶던 기업에서 먼저 연락이 옵니다'];
+const LUCK=['따뜻한 아메리카노','여분의 보조배터리','손글씨 연구 노트','창가 자리','초록색 형광펜','두 번 저장한 백업 파일','연구실 공용 담요','새로 산 리걸패드','교수님의 따스한 응원 한마디'];
+/* fortune pictures, drawn in a 100x100 box; FICON follows FORT order */
+const FICON=['acc','face','survey','chart','chart','bulb','bubble','moon','plane','bell','acc','mic','mail','cap','survey','bldg'];
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const dot=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+const label=(c,t,x,y,font,col)=>{c.fillStyle=col;c.font=font;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)};
+const FI={
+acc:c=>S.paper(c,48,52,1.7,1),
+cap:c=>S.cap(c,50,56,2.1),
+face:c=>{dot(c,50,54,26,'#ffd8b0');dot(c,41,49,3,'#1a1416');dot(c,59,49,3,'#1a1416');dot(c,36,60,4,'#f29a9a');dot(c,64,60,4,'#f29a9a');
+  c.strokeStyle='#1a1416';c.lineWidth=3;c.lineCap='round';c.beginPath();c.arc(50,55,11,.25,Math.PI-.25);c.stroke();
+  dot(c,74,28,13,'#8c1c2c');label(c,'R2',74,29,'700 12px sans-serif','#fff')},
+survey:c=>{c.fillStyle='#c9a26b';rr(c,26,20,48,66,6);c.fill();c.fillStyle='#fff';c.fillRect(31,28,38,52);c.fillStyle='#6b6f78';rr(c,40,15,20,10,3);c.fill();
+  for(let i=0;i<4;i++){const y=34+i*11;c.strokeStyle='#1f9d55';c.lineWidth=2.5;c.strokeRect(35,y,7,7);c.beginPath();c.moveTo(36,y+4);c.lineTo(38.5,y+6);c.lineTo(42,y+1);c.stroke();c.fillStyle='#d8cfd1';c.fillRect(46,y+2,19,3)}},
+chart:c=>{c.fillStyle='#fff';c.strokeStyle='#e7e0e1';c.lineWidth=2;rr(c,16,20,68,60,8);c.fill();c.stroke();
+  [14,22,30,42].forEach((h,i)=>{c.fillStyle=i===3?'#1f9d55':'#e7c6cb';c.fillRect(26+i*13,72-h,9,h)});
+  c.strokeStyle='#8c1c2c';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(24,58);c.lineTo(38,50);c.lineTo(52,44);c.lineTo(68,30);c.stroke();
+  c.fillStyle='#8c1c2c';c.beginPath();c.moveTo(75,24);c.lineTo(63,27);c.lineTo(71,35);c.closePath();c.fill()},
+bulb:c=>{c.strokeStyle='#e8b931';c.lineWidth=4;c.lineCap='round';for(let i=0;i<7;i++){const a=-Math.PI+i*Math.PI/6;c.beginPath();c.moveTo(50+Math.cos(a)*29,44+Math.sin(a)*29);c.lineTo(50+Math.cos(a)*39,44+Math.sin(a)*39);c.stroke()}
+  dot(c,50,44,20,'#ffd84d');dot(c,43,38,6,'#fff3b8');c.fillStyle='#8b8f99';c.fillRect(41,62,18,6);c.fillStyle='#6b6f78';c.fillRect(42,69,16,5);c.fillRect(45,75,10,4)},
+bubble:c=>{c.fillStyle='#8c1c2c';rr(c,14,22,72,44,16);c.fill();c.beginPath();c.moveTo(30,62);c.lineTo(24,82);c.lineTo(46,64);c.closePath();c.fill();
+  label(c,'좋네',50,45,'800 22px "Nanum Myeongjo",serif','#fff')},
+moon:c=>{c.save();c.beginPath();c.rect(0,0,100,100);c.arc(60,46,21,0,7,true);c.clip();dot(c,46,54,26,'#ffd84d');c.restore();
+  label(c,'z',68,34,'700 14px sans-serif','#6b5f62');label(c,'Z',78,22,'700 19px sans-serif','#6b5f62');dot(c,24,26,2,'#e8b931');dot(c,82,70,2.5,'#e8b931')},
+plane:c=>{dot(c,74,28,12,'#ffb347');c.save();c.translate(46,58);c.rotate(-.35);c.fillStyle='#4a6fa5';c.beginPath();c.ellipse(0,0,30,7,0,0,7);c.fill();
+  c.fillStyle='#6d8fc4';for(const s of[-1,1]){c.beginPath();c.moveTo(-4,0);c.lineTo(-14,22*s);c.lineTo(-6,22*s);c.lineTo(10,0);c.closePath();c.fill()}
+  c.beginPath();c.moveTo(-24,0);c.lineTo(-32,-13);c.lineTo(-26,-13);c.lineTo(-16,0);c.closePath();c.fill();c.restore()},
+bell:c=>{c.fillStyle='#e8b931';c.beginPath();c.moveTo(30,66);c.quadraticCurveTo(31,30,50,28);c.quadraticCurveTo(69,30,70,66);c.closePath();c.fill();c.fillRect(26,64,48,7);
+  dot(c,50,76,6,'#b8871a');dot(c,50,26,4,'#b8871a');c.fillStyle='#d4342f';rr(c,60,12,32,20,10);c.fill();label(c,'+1',76,22,'700 13px sans-serif','#fff')},
+mic:c=>{c.strokeStyle='#1a1416';c.lineWidth=3;c.beginPath();c.moveTo(50,46);c.lineTo(50,32);c.stroke();c.fillStyle='#4a4f5c';rr(c,44,12,12,22,6);c.fill();
+  c.fillStyle='#8c1c2c';c.beginPath();c.moveTo(28,52);c.lineTo(72,52);c.lineTo(66,88);c.lineTo(34,88);c.closePath();c.fill();c.fillStyle='#5e0f1c';c.fillRect(24,46,52,8);
+  label(c,'2027',50,71,'700 12px sans-serif','#fff')},
+mail:c=>{c.fillStyle='#fff';c.strokeStyle='#cfc4c6';c.lineWidth=2;rr(c,14,30,68,46,6);c.fill();c.stroke();
+  c.strokeStyle='#8c1c2c';c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(17,34);c.lineTo(48,56);c.lineTo(79,34);c.stroke();
+  dot(c,80,30,12,'#1f9d55');c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(75,30);c.lineTo(79,34);c.lineTo(85,26);c.stroke()},
+bldg:c=>{c.fillStyle='#4a4f5c';c.fillRect(30,20,40,66);c.fillStyle='#5d6270';c.fillRect(50,20,20,66);
+  c.fillStyle='#ffd84d';for(let r=0;r<5;r++)for(let k=0;k<3;k++)if((r+k)%3)c.fillRect(35+k*11,27+r*10,6,6);c.fillStyle='#8c1c2c';c.fillRect(44,76,12,10)}
+};
+const drawPic=k=>{const cv2=$('fpic'),c=cv2.getContext('2d');c.setTransform(2.2,0,0,2.2,0,0);c.clearRect(0,0,100,100);
+  dot(c,50,52,47,'#fbefd9');c.save();(FI[k]||FI.acc)(c);c.restore();cv2.hidden=false};
 let fn=0;
-$('draw').onclick=()=>{fn++;const f=FORT[Math.floor(Math.random()*FORT.length)],l=LUCK[Math.floor(Math.random()*LUCK.length)];const s=$('slip');
-  s.innerHTML='<div class="no">2027 연구 운세 · '+fn+'번째 뽑기</div><div class="f">'+esc(f)+'</div><div class="lk">행운의 아이템: <b>'+esc(l)+'</b></div>';
+$('draw').onclick=()=>{fn++;const i=Math.floor(Math.random()*FORT.length),f=FORT[i],l=LUCK[Math.floor(Math.random()*LUCK.length)];const s=$('slip');
+  drawPic(FICON[i]);
+  $('ftxt').innerHTML='<div class="no">2027 연구 운세 · '+fn+'번째 뽑기</div><div class="f">'+esc(f)+'</div><div class="lk">행운의 아이템: <b>'+esc(l)+'</b></div>';
   s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');$('draw').textContent='한 번 더 뽑기'};
 
 /* rsvp: copy text for the group chat */
