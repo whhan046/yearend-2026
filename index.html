@@ -244,7 +244,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap grid2">
     <div class="card fortune" id="fortune">
       <h2>2027 연구 운세</h2>
-      <p>새해 연구운을 미리 뽑아 보세요.<br>송년회 자리에서 서로 확인하기.</p>
+      <p>새해 연구운을 미리 뽑아 보세요.<br>송년회 자리에서 서로 확인하기!</p>
       <div class="slip" id="slip"><canvas class="pic" id="fpic" width="220" height="220" aria-hidden="true" hidden></canvas><div class="txt" id="ftxt"><div class="no">아직 뽑지 않았어요</div><div class="f">버튼을 누르면 2027년의 연구운이 나옵니다</div><div class="lk">행운의 아이템은 뽑은 뒤에 공개</div></div></div>
       <button class="btn" id="draw">운세 뽑기</button>
     </div>
@@ -259,8 +259,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button data-s="maybe" aria-pressed="false">고민 중</button>
         <button data-s="no" aria-pressed="false">불참</button>
       </div>
-      <label class="l" for="out">미리 보기</label>
-      <textarea class="out" id="out" rows="2" readonly></textarea>
       <button class="btn p" id="sendR" style="width:100%">응답 보내기</button>
       <div class="msg" id="msg" aria-live="polite"></div>
       <div class="rank">
@@ -465,10 +463,10 @@ loadBoard();setInterval(()=>{if(!document.hidden)loadBoard()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadBoard()});
 
 /* fortune */
-const FORT=['첫 투고에서 마이너 리비전을 받습니다','리뷰어 2가 당신을 마침내 이해해 줍니다','설문 응답률이 기대 이상으로 나옵니다','가설이 전부 p < .05로 지지됩니다','조절효과 그래프가 교과서처럼 깔끔하게 나옵니다','논문 주제와 가설 아이디어가 폭발합니다','랩 미팅에서 교수님이 "좋네"라고 하십니다','마감 전날 밤샘 없이 제출합니다','따뜻한 곳에서 열리는 학회로 출장을 갑니다','처음 보는 연구자에게서 인용 알림이 옵니다','리젝된 논문이 더 좋은 저널에 실립니다','학회 발표에서 받은 질문이 다음 논문의 씨앗이 됩니다','공동 저자들이 모두 제때 답장을 줍니다','졸업 심사 날짜가 단번에 잡힙니다','동일방법편의 걱정 없는 데이터가 손에 들어옵니다','인터뷰하고 싶던 기업에서 먼저 연락이 옵니다'];
+const FORT=['첫 투고에서 마이너 리비전을 받습니다','리뷰어 2가 당신을 마침내 이해해 줍니다','설문 응답률이 기대 이상으로 나옵니다','가설이 전부 p < .05로 지지됩니다','조절효과 그래프가 교과서처럼 깔끔하게 나옵니다','논문 주제와 가설 아이디어가 폭발합니다','랩 미팅에서 교수님이 "좋네"라고 하십니다','마감 전날 밤샘 없이 제출합니다','따뜻한 곳에서 열리는 학회로 출장을 갑니다','처음 보는 연구자에게서 인용 알림이 옵니다','리젝된 논문이 더 좋은 저널에 실립니다','학회 발표에서 받은 질문이 다음 논문의 씨앗이 됩니다','현장 기업의 데이터 협조가 한 번에 성사됩니다','사례 연구 인터뷰가 술술 풀려 녹취록이 보물이 됩니다','리뷰어가 "실무적 시사점이 탁월하다"고 적어 줍니다','패널 데이터 결측치가 하나도 없습니다','공동 저자들이 모두 제때 답장을 줍니다','졸업 심사 날짜가 단번에 잡힙니다','동일방법편의 걱정 없는 데이터가 손에 들어옵니다','인터뷰하고 싶던 기업에서 먼저 연락이 옵니다'];
 const LUCK=['따뜻한 아메리카노','여분의 보조배터리','손글씨 연구 노트','창가 자리','초록색 형광펜','두 번 저장한 백업 파일','연구실 공용 담요','새로 산 리걸패드','교수님의 따스한 응원 한마디'];
 /* fortune pictures, drawn in a 100x100 box; FICON follows FORT order */
-const FICON=['acc','face','survey','chart','chart','bulb','bubble','moon','plane','bell','acc','mic','mail','cap','survey','bldg'];
+const FICON=['acc','face','survey','chart','chart','bulb','bubble','moon','plane','bell','acc','mic','bldg','survey','face','chart','mail','cap','survey','bldg'];
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
 const dot=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
 const label=(c,t,x,y,font,col)=>{c.fillStyle=col;c.font=font;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)};
@@ -520,7 +518,6 @@ const segs=[...document.querySelectorAll('.seg button')];
 const setSeg=v=>{status=v;segs.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.s===v)))};
 function nm(){return $('rn').value.trim()}
 function upd(){const n=nm()||'(이름)',m=$('rm').value.trim();
-  $('out').value=LAB+' '+n+' · '+SL[status]+(m?' · "'+m+'"':'');
   $('mb').textContent=G.best;const t=titleOf(G.best);
   $('mt').textContent=G.best>0?'칭호: '+t:'아직 기록이 없어요. 위에서 한 판 해 보세요.';
   $('out2').value=G.best>0?'[송년회 미니게임] '+n+' '+G.best+'점 · '+t:'게임을 하면 여기에 기록돼요.';
